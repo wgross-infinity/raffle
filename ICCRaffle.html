@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>ICC Raffle</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:         #0d1535;
+    --purple:       #5b4fe9;
+    --purple-light: #7b6ff0;
+    --purple-card:  rgba(91,79,233,0.85);
+    --teal:         #2ab5a0;
+    --teal-dark:    #1f8c7a;
+    --white:        #ffffff;
+    --white-70:     rgba(255,255,255,0.7);
+    --white-40:     rgba(255,255,255,0.4);
+    --white-10:     rgba(255,255,255,0.08);
+    --white-05:     rgba(255,255,255,0.04);
+    --border:       rgba(255,255,255,0.1);
+    --red:          #e05252;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--navy);
+    min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column; align-items: center;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse at 0% 0%, rgba(91,79,233,0.25) 0%, transparent 55%),
+      radial-gradient(ellipse at 100% 100%, rgba(42,181,160,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 110%, rgba(91,79,233,0.15) 0%, transparent 60%);
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    width: 100%; max-width: 760px;
+    padding: 16px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .icc-logo img {
+    height: 52px; width: auto; object-fit: contain; display: block;
+  }
+
+  .entry-badge {
+    background: rgba(91,79,233,0.25);
+    border: 1px solid rgba(91,79,233,0.5);
+    border-radius: 50px; color: var(--white-70);
+    font-size: 0.75rem; font-weight: 600;
+    padding: 6px 16px; letter-spacing: 0.06em; white-space: nowrap;
+  }
+
+  /* ─── MAIN ─── */
+  main { width: 100%; max-width: 760px; padding: 32px 24px 100px; flex: 1; }
+
+  .screen { display: none; animation: rise 0.3s ease; }
+  .screen.active { display: block; }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── ENTRY FORM ─── */
+  .form-eyebrow {
+    font-size: 0.65rem; font-weight: 600; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 8px;
+  }
+  .form-headline {
+    font-size: 2rem; font-weight: 800; color: var(--white);
+    line-height: 1.1; margin-bottom: 4px;
+  }
+  .form-headline span { color: var(--purple-light); }
+  .form-sub { color: var(--white-40); font-size: 0.88rem; margin-bottom: 36px; }
+
+  .field { margin-bottom: 18px; }
+
+  label {
+    display: block; font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--white-70); margin-bottom: 8px;
+  }
+
+  input[type="text"], input[type="tel"], input[type="password"] {
+    width: 100%; background: var(--white-05);
+    border: 1.5px solid var(--border); border-radius: 12px;
+    color: var(--white); font-family: 'Barlow', sans-serif;
+    font-size: 1rem; padding: 15px 18px; outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    -webkit-appearance: none;
+  }
+  input::placeholder { color: var(--white-40); }
+  input:focus { border-color: var(--purple); background: rgba(91,79,233,0.08); }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    width: 100%; padding: 16px; border-radius: 12px; border: none;
+    font-family: 'Barlow', sans-serif; font-size: 0.95rem; font-weight: 700;
+    letter-spacing: 0.06em; cursor: pointer; text-transform: uppercase;
+    transition: transform 0.12s, box-shadow 0.15s; -webkit-appearance: none;
+  }
+  .btn:active { transform: scale(0.97); }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--purple) 0%, #4338ca 100%);
+    color: var(--white); box-shadow: 0 4px 24px rgba(91,79,233,0.4); margin-top: 10px;
+  }
+  .btn-teal {
+    background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+    color: var(--white); box-shadow: 0 4px 20px rgba(42,181,160,0.35); margin-top: 10px;
+  }
+  .btn-secondary {
+    background: var(--white-10); color: var(--white-70);
+    border: 1px solid var(--border); margin-top: 10px;
+  }
+  .btn-danger {
+    background: rgba(224,82,82,0.12); color: #e07070;
+    border: 1px solid rgba(224,82,82,0.25); margin-top: 10px;
+  }
+
+  /* Export button — teal outline style */
+  .btn-export {
+    background: rgba(42,181,160,0.12);
+    color: var(--teal);
+    border: 1.5px solid rgba(42,181,160,0.4);
+    margin-top: 0;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 16px; font-size: 0.85rem;
+  }
+  .btn-export:hover { background: rgba(42,181,160,0.2); }
+
+  .divider { width: 48px; height: 2px; background: var(--teal); margin: 24px auto; border-radius: 2px; }
+
+  /* ─── GATE ─── */
+  .gate-wrap { text-align: center; padding-top: 16px; }
+  .gate-icon-ring {
+    width: 80px; height: 80px; border-radius: 50%;
+    background: rgba(91,79,233,0.2); border: 2px solid rgba(91,79,233,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem; margin: 0 auto 20px;
+  }
+  .gate-icon-ring.danger { background: rgba(224,82,82,0.15); border-color: rgba(224,82,82,0.35); }
+  .gate-headline { font-size: 1.7rem; font-weight: 800; color: var(--white); margin-bottom: 6px; }
+  .gate-sub { color: var(--white-40); font-size: 0.88rem; margin-bottom: 12px; }
+  .gate-destination {
+    display: inline-block;
+    background: rgba(91,79,233,0.2); border: 1px solid rgba(91,79,233,0.4);
+    color: var(--purple-light); font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 4px 14px; border-radius: 50px; margin-bottom: 28px;
+  }
+  .gate-destination.danger { background: rgba(224,82,82,0.15); border-color: rgba(224,82,82,0.35); color: #e07070; }
+
+  /* ─── ENTRIES ─── */
+  .entries-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 20px; gap: 12px;
+  }
+  .entries-title { font-size: 1.5rem; font-weight: 800; color: var(--white); }
+
+  .export-btn-wrap { flex-shrink: 0; }
+  .export-btn-wrap .btn-export {
+    width: auto; padding: 10px 18px; font-size: 0.78rem; margin-top: 0;
+    border-radius: 10px;
+  }
+
+  .entry-item {
+    background: var(--white-05); border: 1px solid var(--border);
+    border-radius: 14px; padding: 14px 18px; margin-bottom: 10px;
+    display: flex; justify-content: space-between; align-items: center;
+    animation: rise 0.25s ease;
+  }
+  .entry-info .name { color: var(--white); font-size: 0.95rem; font-weight: 600; }
+  .entry-info .meta { color: var(--white-40); font-size: 0.78rem; margin-top: 2px; }
+  .entry-num {
+    background: var(--purple-card); color: rgba(255,255,255,0.7);
+    font-size: 0.7rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 50px; letter-spacing: 0.06em;
+    white-space: nowrap; margin-left: 10px;
+  }
+  .empty-state { text-align: center; color: var(--white-40); font-size: 0.9rem; padding: 48px 0; }
+
+  /* ─── WINNER ─── */
+  .winner-wrap { text-align: center; padding-top: 8px; }
+  .winner-ring {
+    width: 130px; height: 130px; border-radius: 50%;
+    border: 2px solid var(--teal); background: rgba(42,181,160,0.1);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.2rem; margin: 0 auto 22px;
+    animation: glow 2.2s ease-in-out infinite;
+  }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(42,181,160,0.4); }
+    50%       { box-shadow: 0 0 0 18px rgba(42,181,160,0); }
+  }
+  .winner-eyebrow {
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 10px;
+  }
+  .winner-name { font-size: 2.2rem; font-weight: 800; color: var(--white); line-height: 1.1; margin-bottom: 6px; }
+  .winner-company { font-size: 1rem; font-weight: 600; color: var(--purple-light); margin-bottom: 4px; }
+  .winner-phone { font-size: 0.88rem; color: var(--white-40); margin-bottom: 36px; }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed; bottom: 36px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--teal-dark); color: #fff;
+    padding: 13px 26px; border-radius: 50px;
+    font-size: 0.88rem; font-weight: 600;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    pointer-events: none; z-index: 999; white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  .toast.error { background: var(--red); }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(13,21,53,0.97);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    display: flex; padding: 10px 0 18px; z-index: 100;
+  }
+  .nav-btn {
+    flex: 1; background: none; border: none; color: var(--white-40);
+    font-family: 'Barlow', sans-serif; font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+    padding: 4px 0; display: flex; flex-direction: column;
+    align-items: center; gap: 5px; transition: color 0.2s;
+  }
+  .nav-icon-wrap { position: relative; display: inline-flex; }
+  .nav-btn .icon {
+    width: 32px; height: 32px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; transition: background 0.2s;
+  }
+  .lock-dot {
+    position: absolute; top: -2px; right: -2px;
+    width: 8px; height: 8px; background: var(--teal);
+    border-radius: 50%; border: 1.5px solid var(--navy);
+  }
+  .nav-btn.active { color: var(--white); }
+  .nav-btn.active .icon { background: var(--purple-card); }
+
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .spin { animation: spin 0.6s linear infinite; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="icc-logo">
+    <img src="https://www.infinitycomm.com/wp-content/uploads/2021/09/Infinity-Logo-Trans-BG-Employee-Owned-White.png"
+         alt="Infinity Communications and Compliance">
+  </div>
+  <div class="entry-badge" id="entryCount">0 Entries</div>
+</header>
+
+<main>
+
+  <!-- ENTRY FORM -->
+  <div class="screen active" id="screenEntry">
+    <p class="form-eyebrow">Event Raffle</p>
+    <p class="form-headline">Enter to <span>Win</span></p>
+    <p class="form-sub">Complete the form below for your chance to win.</p>
+    <div class="field">
+      <label>Full Name</label>
+      <input type="text" id="fieldName" placeholder="Jane Smith" autocomplete="off" autocorrect="off" spellcheck="false">
+    </div>
+    <div class="field">
+      <label>Phone Number</label>
+      <input type="tel" id="fieldPhone" placeholder="(555) 000-0000" autocomplete="off">
+    </div>
+    <div class="field">
+      <label>Company</label>
+      <input type="text" id="fieldCompany" placeholder="Acme Corp" autocomplete="off" autocorrect="off" spellcheck="false">
+    </div>
+    <button class="btn btn-primary" onclick="submitEntry()">Submit Entry</button>
+  </div>
+
+  <!-- PASSWORD GATE -->
+  <div class="screen" id="screenGate">
+    <div class="gate-wrap">
+      <div class="gate-icon-ring" id="gateIconRing">🔒</div>
+      <p class="gate-headline">Admin Access</p>
+      <p class="gate-sub">This area is restricted to staff only.</p>
+      <div class="gate-destination" id="gateDestLabel">→ View Entries</div>
+      <div class="field" style="text-align:left">
+        <label>Password</label>
+        <input type="password" id="fieldPassword" placeholder="••••••••"
+               onkeydown="if(event.key==='Enter')checkPassword()">
+      </div>
+      <button class="btn btn-teal" onclick="checkPassword()">Unlock</button>
+      <button class="btn btn-secondary" onclick="cancelGate()">Cancel</button>
+    </div>
+  </div>
+
+  <!-- ENTRIES LIST -->
+  <div class="screen" id="screenEntries">
+    <div class="entries-header">
+      <p class="entries-title">All Entries</p>
+      <div class="export-btn-wrap">
+        <button class="btn btn-export" onclick="exportCSV()">⬇ Export CSV</button>
+      </div>
+    </div>
+    <div id="entriesList"><p class="empty-state">No entries yet.</p></div>
+    <div style="margin-top:24px">
+      <button class="btn btn-danger" onclick="goAdmin('clear','screenEntries')">Clear All Entries</button>
+    </div>
+  </div>
+
+  <!-- WINNER -->
+  <div class="screen" id="screenWinner">
+    <div class="winner-wrap">
+      <div class="winner-ring" id="winnerIcon">🏆</div>
+      <p class="winner-eyebrow">🎉 Winner Selected 🎉</p>
+      <p class="winner-name" id="winnerName">—</p>
+      <p class="winner-company" id="winnerCompany">—</p>
+      <p class="winner-phone" id="winnerPhone">—</p>
+      <div class="divider"></div>
+      <button class="btn btn-teal" onclick="goAdmin('winner','screenWinner')">Pick Again</button>
+      <button class="btn btn-secondary" onclick="showScreen('screenEntry')">Back to Entry Form</button>
+      <button class="btn btn-danger" onclick="goAdmin('clear','screenWinner')">Clear All Entries</button>
+    </div>
+  </div>
+
+</main>
+
+<nav>
+  <button class="nav-btn active" id="navEntry" onclick="showScreen('screenEntry')">
+    <span class="icon">📝</span>Enter
+  </button>
+  <button class="nav-btn" id="navEntries" onclick="goAdmin('entries','screenEntry')">
+    <div class="nav-icon-wrap">
+      <span class="icon">📋</span><span class="lock-dot"></span>
+    </div>
+    Entries
+  </button>
+  <button class="nav-btn" id="navPick" onclick="goAdmin('winner','screenEntry')">
+    <div class="nav-icon-wrap">
+      <span class="icon">🎲</span><span class="lock-dot"></span>
+    </div>
+    Pick Winner
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // ── CONFIG — change this password ──────────────────
+  const ADMIN_PASSWORD = 'winner2024';
+  // ───────────────────────────────────────────────────
+
+  let entries = JSON.parse(localStorage.getItem('iccRaffleEntries') || '[]');
+  let pendingDest  = null;
+  let returnScreen = null;
+
+  function save() {
+    localStorage.setItem('iccRaffleEntries', JSON.stringify(entries));
+    const n = entries.length;
+    document.getElementById('entryCount').textContent = n + (n === 1 ? ' Entry' : ' Entries');
+  }
+
+  function showToast(msg, isError = false) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast' + (isError ? ' error' : '');
+    setTimeout(() => t.classList.add('show'), 10);
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    const navMap = { screenEntry:'navEntry', screenEntries:'navEntries', screenWinner:'navPick' };
+    if (navMap[id]) document.getElementById(navMap[id]).classList.add('active');
+    if (id === 'screenEntries') renderEntries();
+    window.scrollTo(0, 0);
+  }
+
+  function escHtml(s) {
+    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function csvEscape(val) {
+    // Wrap in quotes and escape any internal quotes
+    return '"' + String(val).replace(/"/g, '""') + '"';
+  }
+
+  // ── ENTRY FORM ──
+  document.getElementById('fieldPhone').addEventListener('input', function() {
+    const d = this.value.replace(/\D/g,'').slice(0,10);
+    if (d.length <= 3) this.value = d;
+    else if (d.length <= 6) this.value = `(${d.slice(0,3)}) ${d.slice(3)}`;
+    else this.value = `(${d.slice(0,3)}) ${d.slice(3,6)}-${d.slice(6)}`;
+  });
+
+  function submitEntry() {
+    const name    = document.getElementById('fieldName').value.trim();
+    const phone   = document.getElementById('fieldPhone').value.trim();
+    const company = document.getElementById('fieldCompany').value.trim();
+    if (!name || !phone || !company) { showToast('Please fill in all fields.', true); return; }
+    entries.push({ name, phone, company, ts: Date.now() });
+    save();
+    document.getElementById('fieldName').value = '';
+    document.getElementById('fieldPhone').value = '';
+    document.getElementById('fieldCompany').value = '';
+    document.getElementById('fieldName').focus();
+    showToast('✓ Entry submitted! Good luck, ' + name.split(' ')[0] + '!');
+  }
+
+  // ── CSV EXPORT ──
+  function exportCSV() {
+    if (!entries.length) { showToast('No entries to export.', true); return; }
+
+    const header = ['Name', 'Phone', 'Company', 'Date Entered'];
+    const rows = entries.map(e => [
+      csvEscape(e.name),
+      csvEscape(e.phone),
+      csvEscape(e.company),
+      csvEscape(new Date(e.ts).toLocaleString())
+    ]);
+
+    const csvContent = [header.join(','), ...rows.map(r => r.join(','))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url  = URL.createObjectURL(blob);
+
+    // Generate filename with today's date
+    const dateStr = new Date().toISOString().slice(0,10);
+    const filename = `ICC_Raffle_Entries_${dateStr}.csv`;
+
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+
+    showToast(`✓ Exported ${entries.length} entries`);
+  }
+
+  // ── ADMIN GATE ──
+  function goAdmin(dest, from) {
+    if (dest === 'winner' && !entries.length) { showToast('No entries to pick from!', true); return; }
+    if (dest === 'clear'  && !entries.length) { showToast('No entries to clear.', true); return; }
+
+    pendingDest  = dest;
+    returnScreen = from || 'screenEntry';
+
+    const isClear = dest === 'clear';
+    const labels  = { entries:'→ View Entries', winner:'→ Pick Winner', clear:'→ Clear All Entries' };
+
+    const destEl = document.getElementById('gateDestLabel');
+    const iconEl = document.getElementById('gateIconRing');
+    destEl.textContent = labels[dest];
+    destEl.className   = 'gate-destination' + (isClear ? ' danger' : '');
+    iconEl.className   = 'gate-icon-ring'   + (isClear ? ' danger' : '');
+    iconEl.textContent = isClear ? '⚠️' : '🔒';
+
+    document.getElementById('fieldPassword').value = '';
+    showScreen('screenGate');
+    setTimeout(() => document.getElementById('fieldPassword').focus(), 350);
+  }
+
+  function cancelGate() {
+    pendingDest = null;
+    showScreen(returnScreen || 'screenEntry');
+  }
+
+  function checkPassword() {
+    const pw = document.getElementById('fieldPassword').value;
+    if (pw === ADMIN_PASSWORD) {
+      const dest = pendingDest;
+      pendingDest = null;
+      if      (dest === 'entries') showScreen('screenEntries');
+      else if (dest === 'winner')  pickWinner();
+      else if (dest === 'clear')   confirmClear();
+    } else {
+      showToast('Incorrect password.', true);
+      document.getElementById('fieldPassword').value = '';
+      document.getElementById('fieldPassword').focus();
+    }
+  }
+
+  // ── ENTRIES LIST ──
+  function renderEntries() {
+    const el = document.getElementById('entriesList');
+    if (!entries.length) { el.innerHTML = '<p class="empty-state">No entries yet.</p>'; return; }
+    el.innerHTML = entries.slice().reverse().map((e, i) => `
+      <div class="entry-item">
+        <div class="entry-info">
+          <div class="name">${escHtml(e.name)}</div>
+          <div class="meta">${escHtml(e.company)} · ${escHtml(e.phone)}</div>
+        </div>
+        <div class="entry-num">#${entries.length - i}</div>
+      </div>
+    `).join('');
+  }
+
+  // ── WINNER ──
+  function pickWinner() {
+    const w = entries[Math.floor(Math.random() * entries.length)];
+    document.getElementById('winnerName').textContent    = w.name;
+    document.getElementById('winnerCompany').textContent = w.company;
+    document.getElementById('winnerPhone').textContent   = w.phone;
+    const icon = document.getElementById('winnerIcon');
+    icon.classList.add('spin');
+    setTimeout(() => icon.classList.remove('spin'), 900);
+    showScreen('screenWinner');
+  }
+
+  // ── CLEAR ALL ──
+  function confirmClear() {
+    if (!confirm('Delete ALL entries? This cannot be undone.')) return;
+    entries = [];
+    save();
+    showScreen('screenEntry');
+    showToast('All entries cleared.');
+  }
+
+  save();
+</script>
+</body>
+</html>
